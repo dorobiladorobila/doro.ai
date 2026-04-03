@@ -1,0 +1,646 @@
+/* Doro AI Plugin Styles */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.doro-ai-container {
+    display: flex;
+    height: 100vh;
+    background-color: #0a0e27;
+    color: #e0e0e0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 9999;
+}
+
+/* Sidebar Styles */
+.doro-ai-sidebar {
+    width: 280px;
+    background-color: #0f1535;
+    border-right: 1px solid #1a2a4a;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.doro-ai-logo {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.doro-ai-logo h2 {
+    font-size: 24px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.doro-ai-new-task {
+    width: 100%;
+    padding: 12px 16px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 30px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.doro-ai-new-task:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(102, 126, 234, 0.4);
+}
+
+.doro-ai-categories {
+    margin-bottom: 30px;
+}
+
+.doro-ai-categories h3 {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #8892b0;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+}
+
+.doro-ai-category {
+    width: 100%;
+    padding: 10px 12px;
+    background-color: transparent;
+    color: #a0aec0;
+    border: none;
+    border-left: 3px solid transparent;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    margin-bottom: 8px;
+    text-align: left;
+    transition: all 0.2s;
+}
+
+.doro-ai-category:hover {
+    background-color: rgba(102, 126, 234, 0.1);
+    color: #cbd5e0;
+}
+
+.doro-ai-category.active {
+    background-color: rgba(102, 126, 234, 0.2);
+    color: #667eea;
+    border-left-color: #667eea;
+}
+
+.doro-ai-credits {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid #1a2a4a;
+}
+
+.credits-label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #8892b0;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+}
+
+.credits-value {
+    font-size: 32px;
+    font-weight: 700;
+    color: #667eea;
+    margin-bottom: 16px;
+}
+
+.doro-ai-upgrade {
+    width: 100%;
+    padding: 12px 16px;
+    background-color: #1a2a4a;
+    color: #667eea;
+    border: 1px solid #667eea;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.doro-ai-upgrade:hover {
+    background-color: rgba(102, 126, 234, 0.1);
+    box-shadow: 0 0 12px rgba(102, 126, 234, 0.3);
+}
+
+/* Main Content Area */
+.doro-ai-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: #0a0e27;
+}
+
+.doro-ai-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+}
+
+.doro-ai-welcome {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    text-align: center;
+}
+
+.doro-ai-welcome h1 {
+    font-size: 36px;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.doro-ai-welcome p {
+    font-size: 16px;
+    color: #8892b0;
+}
+
+/* Message Styles */
+.doro-ai-message {
+    margin-bottom: 20px;
+    padding: 16px;
+    border-radius: 8px;
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.doro-ai-message-user {
+    background-color: rgba(102, 126, 234, 0.15);
+    border-left: 3px solid #667eea;
+    margin-left: 40px;
+}
+
+.doro-ai-message-ai {
+    background-color: rgba(30, 50, 100, 0.3);
+    border-left: 3px solid #764ba2;
+    margin-right: 40px;
+}
+
+.doro-ai-message-error {
+    background-color: rgba(239, 68, 68, 0.15);
+    border-left: 3px solid #ef4444;
+    margin-right: 40px;
+}
+
+.doro-ai-message-loading {
+    background-color: rgba(102, 126, 234, 0.1);
+    border-left: 3px solid #667eea;
+    margin-right: 40px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.message-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 12px;
+}
+
+.message-type {
+    font-weight: 600;
+    color: #cbd5e0;
+}
+
+.message-time {
+    color: #8892b0;
+    font-size: 11px;
+}
+
+.message-content {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #e0e0e0;
+}
+
+.message-block {
+    margin-bottom: 12px;
+}
+
+.message-block:last-child {
+    margin-bottom: 0;
+}
+
+.message-block h4 {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #667eea;
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+}
+
+.message-block p {
+    color: #cbd5e0;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Loading Spinner */
+.loading-spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(102, 126, 234, 0.2);
+    border-top-color: #667eea;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.loading-text {
+    color: #667eea;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* Input Area */
+.doro-ai-input-area {
+    padding: 20px 30px 30px;
+    background-color: #0a0e27;
+    border-top: 1px solid #1a2a4a;
+}
+
+.doro-ai-input-wrapper {
+    display: flex;
+    gap: 12px;
+    max-width: 100%;
+}
+
+.doro-ai-input {
+    flex: 1;
+    padding: 12px 16px;
+    background-color: #1a2a4a;
+    color: #e0e0e0;
+    border: 1px solid #2a4a7a;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    resize: none;
+    max-height: 120px;
+    transition: all 0.2s;
+}
+
+.doro-ai-input:focus {
+    outline: none;
+    border-color: #667eea;
+    background-color: rgba(26, 42, 74, 0.8);
+    box-shadow: 0 0 12px rgba(102, 126, 234, 0.2);
+}
+
+.doro-ai-input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.doro-ai-input::placeholder {
+    color: #8892b0;
+}
+
+.doro-ai-send-btn {
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.doro-ai-send-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(102, 126, 234, 0.4);
+}
+
+.doro-ai-send-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Modal Styles */
+.doro-ai-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.doro-ai-modal {
+    background-color: #0f1535;
+    border: 1px solid #1a2a4a;
+    border-radius: 12px;
+    padding: 32px;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.doro-ai-modal h2 {
+    font-size: 24px;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.doro-ai-modal p {
+    font-size: 14px;
+    color: #cbd5e0;
+    margin-bottom: 24px;
+    line-height: 1.6;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.btn-cancel,
+.btn-upgrade {
+    flex: 1;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-cancel {
+    background-color: #1a2a4a;
+    color: #cbd5e0;
+    border: 1px solid #2a4a7a;
+}
+
+.btn-cancel:hover {
+    background-color: #2a3a5a;
+    border-color: #3a5a9a;
+}
+
+.btn-upgrade {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.btn-upgrade:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(102, 126, 234, 0.4);
+}
+
+/* Scrollbar Styles */
+.doro-ai-messages::-webkit-scrollbar,
+.doro-ai-sidebar::-webkit-scrollbar {
+    width: 8px;
+}
+
+.doro-ai-messages::-webkit-scrollbar-track,
+.doro-ai-sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.doro-ai-messages::-webkit-scrollbar-thumb,
+.doro-ai-sidebar::-webkit-scrollbar-thumb {
+    background: rgba(102, 126, 234, 0.3);
+    border-radius: 4px;
+}
+
+.doro-ai-messages::-webkit-scrollbar-thumb:hover,
+.doro-ai-sidebar::-webkit-scrollbar-thumb:hover {
+    background: rgba(102, 126, 234, 0.5);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .doro-ai-container {
+        flex-direction: column;
+    }
+
+    .doro-ai-sidebar {
+        width: 100%;
+        max-height: 200px;
+        border-right: none;
+        border-bottom: 1px solid #1a2a4a;
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 15px;
+    }
+
+    .doro-ai-logo {
+        margin-bottom: 0;
+        margin-right: 20px;
+        min-width: 100px;
+    }
+
+    .doro-ai-new-task {
+        margin-bottom: 0;
+        margin-right: 20px;
+        min-width: 120px;
+    }
+
+    .doro-ai-categories {
+        margin-bottom: 0;
+        margin-right: 20px;
+        display: flex;
+        gap: 8px;
+    }
+
+    .doro-ai-categories h3 {
+        display: none;
+    }
+
+    .doro-ai-category {
+        margin-bottom: 0;
+        white-space: nowrap;
+        min-width: 100px;
+    }
+
+    .doro-ai-credits {
+        margin-top: 0;
+        margin-left: auto;
+        border-top: none;
+        padding-top: 0;
+        min-width: 150px;
+    }
+
+    .credits-value {
+        font-size: 24px;
+    }
+
+    .doro-ai-upgrade {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+    .doro-ai-messages {
+        padding: 20px;
+    }
+
+    .doro-ai-message-user {
+        margin-left: 20px;
+    }
+
+    .doro-ai-message-ai,
+    .doro-ai-message-error,
+    .doro-ai-message-loading {
+        margin-right: 20px;
+    }
+
+    .doro-ai-input-area {
+        padding: 15px 20px 20px;
+    }
+
+    .doro-ai-input-wrapper {
+        flex-direction: column;
+    }
+
+    .doro-ai-send-btn {
+        width: 100%;
+    }
+
+    .doro-ai-modal {
+        padding: 24px;
+    }
+
+    .doro-ai-modal h2 {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .doro-ai-sidebar {
+        max-height: 150px;
+        padding: 12px;
+    }
+
+    .doro-ai-logo h2 {
+        font-size: 18px;
+    }
+
+    .doro-ai-messages {
+        padding: 15px;
+    }
+
+    .doro-ai-message {
+        padding: 12px;
+    }
+
+    .doro-ai-message-user {
+        margin-left: 15px;
+    }
+
+    .doro-ai-message-ai,
+    .doro-ai-message-error,
+    .doro-ai-message-loading {
+        margin-right: 15px;
+    }
+
+    .doro-ai-input-area {
+        padding: 12px 15px 15px;
+    }
+
+    .doro-ai-input {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+
+    .doro-ai-send-btn {
+        padding: 10px 16px;
+        font-size: 13px;
+    }
+
+    .doro-ai-modal {
+        padding: 20px;
+    }
+
+    .doro-ai-modal h2 {
+        font-size: 18px;
+        margin-bottom: 12px;
+    }
+
+    .doro-ai-modal p {
+        font-size: 13px;
+        margin-bottom: 16px;
+    }
+
+    .btn-cancel,
+    .btn-upgrade {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+}

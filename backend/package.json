@@ -1,0 +1,22 @@
+{
+  "name": "doro-ai-backend",
+  "version": "1.0.0",
+  "description": "Doro.ai Backend API with Multi-Agent System",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "saas",
+    "api",
+    "multi-agent"
+  ],
+  "author": "Manus AI",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1"
+  }
+}
